@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Viewer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css">
+  <link rel="stylesheet" href="../css/pdf_viewer.css?v=gxp-pdf-viewer-10">
+</head>
+<body>
+  <div class="pdf-viewer-app" id="pdfViewerApp">
+    <aside class="pdf-sidebar" id="pdfSidebar" aria-label="Page thumbnails">
+      <div class="pdf-sidebar-header">Pages</div>
+      <div class="pdf-thumbnails" id="pdfThumbnails"></div>
+    </aside>
+    <div class="pdf-main">
+      <header class="pdf-toolbar" id="pdfToolbar">
+        <div class="pdf-toolbar-group">
+          <button type="button" id="btnZoomOut" title="Zoom out">−</button>
+          <button type="button" id="btnZoomIn" title="Zoom in">+</button>
+          <button type="button" id="btnFitWidth" title="Fit width">Fit width</button>
+          <button type="button" id="btnFitPage" title="Fit page">Fit page</button>
+          <button type="button" id="btnRotate" title="Rotate">↻</button>
+        </div>
+        <div class="pdf-toolbar-group pdf-toolbar-search">
+          <input type="search" id="searchInput" placeholder="Search in document" aria-label="Search in document">
+          <button type="button" id="btnSearchPrev" title="Previous match">↑</button>
+          <button type="button" id="btnSearchNext" title="Next match">↓</button>
+        </div>
+        <div class="pdf-toolbar-group pdf-toolbar-page">
+          <span id="pageIndicator">Page 0 / 0</span>
+        </div>
+        <div class="pdf-toolbar-group pdf-toolbar-actions">
+          <button type="button" id="btnDownload" title="Download">Download</button>
+          <button type="button" id="btnPrint" title="Print">Print</button>
+        </div>
+      </header>
+      <div class="pdf-status" id="pdfStatus">Loading PDF…</div>
+      <div class="pdf-pages-scroll" id="pdfPagesScroll">
+        <div class="pdf-pages" id="pdfPages"></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="../js/pdf_viewer.js?v=gxp-pdf-viewer-12"></script>
+</body>
+</html>

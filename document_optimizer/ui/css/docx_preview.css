@@ -1,0 +1,240 @@
+/* Word-fidelity DOCX preview rendered inside the rewrite workspace */
+.preview-paper .page,
+.word-page-content .page {
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+}
+.preview-paper .paragraph,
+.word-page-content .paragraph,
+.word-section-editor .paragraph,
+.word-section-editor .docx-heading {
+  display: block;
+  /* Do not force black — keep template/run colors from inline styles. */
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.15;
+  margin: 0 0 8pt;
+  word-wrap: break-word;
+}
+
+.preview-paper .paragraph-columns,
+.word-page-content .paragraph-columns,
+.word-section-editor .paragraph-columns {
+  display: grid;
+  grid-template-columns: 48pt minmax(0, 1fr);
+  column-gap: 8pt;
+  align-items: start;
+}
+
+.preview-paper .word-table,
+.word-page-content .word-table,
+.word-section-editor .word-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 14pt 0 18pt;
+  table-layout: fixed;
+  border: 1px solid #000;
+}
+
+.preview-paper .word-table td,
+.preview-paper .word-table th,
+.word-page-content .word-table td,
+.word-page-content .word-table th,
+.word-section-editor .word-table td,
+.word-section-editor .word-table th {
+  border: 1px solid #000;
+  padding: 4pt 6pt;
+  vertical-align: top;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+  word-wrap: break-word;
+  background: #fff;
+}
+
+.preview-paper .paragraph .number,
+.word-page-content .paragraph .number {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.preview-paper .paragraph .content,
+.word-page-content .paragraph .content {
+  display: block;
+}
+
+.preview-paper .paragraph.heading1,
+.word-page-content .paragraph.heading1,
+.preview-paper .paragraph.heading2,
+.word-page-content .paragraph.heading2,
+.preview-paper .paragraph.heading3,
+.word-page-content .paragraph.heading3,
+.preview-paper .paragraph.heading4,
+.word-page-content .paragraph.heading4 {
+  font-weight: 700;
+}
+
+.preview-paper .paragraph.heading1,
+.word-page-content .paragraph.heading1 {
+  font-size: 14pt;
+  margin-top: 12pt;
+  margin-bottom: 6pt;
+}
+
+.preview-paper .paragraph.heading2,
+.word-page-content .paragraph.heading2 {
+  font-size: 13pt;
+  margin-top: 10pt;
+}
+
+.preview-paper .paragraph.heading3,
+.word-page-content .paragraph.heading3 {
+  font-size: 12pt;
+  margin-top: 8pt;
+}
+
+.preview-paper .paragraph.normal,
+.word-page-content .paragraph.normal {
+  text-align: justify;
+}
+
+.preview-paper .paragraph.caption,
+.word-page-content .paragraph.caption {
+  font-size: 10pt;
+  font-style: italic;
+  text-align: center;
+}
+
+.preview-paper .paragraph.list-paragraph,
+.word-page-content .paragraph.list-paragraph {
+  margin-left: 18pt;
+}
+
+.preview-paper .paragraph.preview-changed,
+.word-page-content .paragraph.preview-changed {
+  background: rgba(16, 185, 129, 0.14);
+  outline: 2px solid rgba(16, 185, 129, 0.35);
+  border-radius: 2px;
+  animation: preview-highlight-fade 2.5s ease-out forwards;
+}
+
+.preview-paper .docx-image,
+.word-page-content .docx-image,
+.word-section-editor .docx-image {
+  display: inline-block;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+
+.preview-paper .word-table,
+.word-page-content .word-table,
+.word-section-editor .word-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 14pt 0 18pt;
+  font-size: 11pt;
+  table-layout: fixed;
+  border: 1px solid #000;
+}
+
+.preview-paper .word-table + .word-table,
+.word-page-content .word-table + .word-table {
+  margin-top: 20pt;
+}
+
+.preview-paper .word-table td,
+.preview-paper .word-table th,
+.word-page-content .word-table td,
+.word-page-content .word-table th,
+.word-section-editor .word-table td,
+.word-section-editor .word-table th {
+  border: 1px solid #000;
+  padding: 4pt 6pt;
+  vertical-align: top;
+  word-wrap: break-word;
+  background: #fff;
+}
+
+.preview-paper .word-table th,
+.word-page-content .word-table th,
+.word-section-editor .word-table th {
+  font-weight: 700;
+  background: #f3f4f6;
+}
+
+.preview-paper .word-table .table-paragraph,
+.word-page-content .word-table .table-paragraph {
+  margin: 0 0 2pt;
+}
+
+.preview-paper .word-table .table-paragraph:last-child,
+.word-page-content .word-table .table-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.preview-paper .page-break,
+.word-page-content .page-break {
+  height: 0;
+  border-top: 1px dashed rgba(148, 163, 184, 0.55);
+  margin: 18pt 0;
+}
+
+.preview-paper strong,
+.word-page-content strong {
+  font-weight: 700;
+}
+
+.preview-paper em,
+.word-page-content em {
+  font-style: italic;
+}
+
+.preview-paper u,
+.word-page-content u {
+  text-decoration: underline;
+}
+
+.preview-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+}
+
+.preview-zoom-controls button {
+  min-width: 32px;
+  padding: 4px 8px;
+}
+
+.preview-zoom-label {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted, #64748b);
+}
+
+.preview-paper-zoom.zoom-75 {
+  transform: scale(0.75);
+}
+
+.preview-paper-zoom.zoom-90 {
+  transform: scale(0.9);
+}
+
+.preview-paper-zoom.zoom-110 {
+  transform: scale(1.1);
+}
+
+.preview-paper-zoom.zoom-125 {
+  transform: scale(1.25);
+}
+
+.preview-paper-shell.is-zoomed {
+  width: 100%;
+}

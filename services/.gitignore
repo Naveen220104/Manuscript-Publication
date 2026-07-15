@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.env.local
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project-specific generated / large / local folders (as per README.txt)
+evidence/
+reports/
+uploads/
+tmp/
+document_optimizer/evidence/
+document_optimizer/reports/
+document_optimizer/uploads/
+document_optimizer/tmp/
+
+# Unit test / coverage / cache folders
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editor/IDE configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+Desktop.ini

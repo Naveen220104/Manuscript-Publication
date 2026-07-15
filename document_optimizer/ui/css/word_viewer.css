@@ -1,0 +1,94 @@
+/* Microsoft Word-style DOCX viewer shell */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #ffffff !important;
+  color: #111827;
+}
+
+.word-viewer-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #ffffff !important;
+}
+
+/* Zoom / Fit width chrome — hidden for a clean document preview. */
+.word-viewer-toolbar {
+  display: none !important;
+}
+
+.word-viewer-stage-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #ffffff !important;
+}
+
+.word-viewer-stage {
+  transform-origin: top center;
+  padding: 12px 16px 32px;
+  background: #ffffff !important;
+}
+
+.word-editor-document,
+.word-page-sheet {
+  background: #ffffff !important;
+}
+
+.word-page-sheet {
+  width: 816px;
+  max-width: calc(100vw - 48px);
+  min-height: auto;
+  height: auto;
+  overflow: visible;
+  margin: 0 auto 28px;
+  padding: 96px 72px;
+  box-shadow: none;
+  border: none;
+  box-sizing: border-box;
+  color: #000000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.15;
+}
+
+.word-page-content {
+  height: auto;
+  overflow: visible;
+  background: #ffffff !important;
+}
+
+.word-page-sheet:last-child {
+  margin-bottom: 0;
+}
+
+.word-page-content img,
+.word-page-sheet img,
+.docx-image {
+  max-width: 100%;
+  height: auto;
+}
+
+.rewrite-target-highlight {
+  outline: 3px solid rgba(234, 179, 8, 0.92);
+  background: rgba(250, 204, 21, 0.18);
+  border-radius: 4px;
+  scroll-margin: 96px 0;
+}
+
+.word-viewer-status {
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  color: #475569;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.word-viewer-status.is-error {
+  color: #b91c1c;
+  background: #fef2f2;
+}

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Rewrite Workspace</title>
+  <link rel="icon" href="data:,">
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.documentElement.dataset.theme = params.get("theme") === "dark" ? "dark" : "light";
+    document.documentElement.dataset.embedded = params.get("embedded") === "1" ? "true" : "false";
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=gxp-docs-ai-rewrite-2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rewrite_workspace.css?v=gxp-docs-ai-rewrite-78">
+  <link rel="stylesheet" href="css/docx_preview.css?v=gxp-docs-ai-rewrite-25">
+  <link rel="stylesheet" href="css/tiptap_editor.css?v=gxp-docs-ai-tiptap-5">
+</head>
+<body>
+  <div class="rewrite-shell">
+    <header class="rewrite-header">
+      <div class="rewrite-header-copy">
+        <p class="rewrite-kicker">Document Optimizer</p>
+        <h1>Interactive Rewrite Workspace</h1>
+        <p id="rewriteSubtitle">Review checklist suggestions on the original document. Click Generate to rebuild the Preview, then Download.</p>
+      </div>
+      <div class="rewrite-header-actions">
+        <button class="ghost" id="backToOptimizerBtn" type="button">Back to checklist</button>
+      </div>
+    </header>
+
+    <div class="rewrite-top-row">
+      <div class="rewrite-status" id="rewriteStatus" role="status" aria-live="polite">Preparing rewrite session…</div>
+      <details class="diagnostics-panel" id="diagnosticsPanel">
+        <summary>Developer Diagnostics</summary>
+        <div class="diagnostics-grid" id="diagnosticsBody">
+          <p class="dialog-meta">Session rewrite validation summary loads here.</p>
+        </div>
+      </details>
+    </div>
+    <div class="rewrite-banner" id="llmBlockedBanner" hidden role="alert"></div>
+
+    <div class="rewrite-grid" id="rewriteGrid">
+      <aside class="rewrite-panel rewrite-panel-left" data-panel="outline" id="rewritePanelOutline">
+        <div class="panel-heading panel-heading-bar">
+          <div class="panel-heading-copy">
+            <h2>Document outline</h2>
+            <p class="panel-sub">Section number and heading</p>
+          </div>
+          <button
+            type="button"
+            class="panel-collapse-btn"
+            data-panel-toggle="outline"
+            aria-label="Collapse outline panel"
+            title="Collapse outline"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+        </div>
+        <div class="panel-body">
+          <div id="selectedSectionsList" class="section-list"></div>
+        </div>
+      </aside>
+
+      <main class="rewrite-panel rewrite-panel-middle" data-panel="editor" id="rewritePanelEditor">
+        <div class="middle-chrome panel-heading-bar">
+          <h2 class="middle-chrome-title">Editor</h2>
+          <div class="middle-chrome-tools">
+            <span id="sectionAutosaveStatus" class="panel-sub section-save-status" aria-live="polite"></span>
+            <div class="tiptap-tools-dropdown" id="tiptapToolsDropdown">
+              <button
+                type="button"
+                class="tiptap-tools-trigger"
+                id="tiptapToolsTrigger"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="tiptapToolbar"
+              >
+                Format
+                <span class="tiptap-tools-caret" aria-hidden="true"></span>
+              </button>
+              <div
+                class="tiptap-toolbar tiptap-tools-menu"
+                id="tiptapToolbar"
+                role="menu"
+                aria-label="Formatting tools"
+                hidden
+              >
+                <button type="button" data-tip="bold" role="menuitem" title="Bold"><b>B</b> Bold</button>
+                <button type="button" data-tip="italic" role="menuitem" title="Italic"><i>I</i> Italic</button>
+                <button type="button" data-tip="underline" role="menuitem" title="Underline"><u>U</u> Underline</button>
+                <div class="tiptap-tools-divider" role="separator"></div>
+                <button type="button" data-tip="heading2" role="menuitem" title="Heading">H Heading</button>
+                <button type="button" data-tip="bullet" role="menuitem" title="Bullet list">• Bullet list</button>
+                <button type="button" data-tip="ordered" role="menuitem" title="Numbered list">1. Numbered list</button>
+                <button type="button" data-tip="checklist" role="menuitem" title="Checklist">☑ Checklist</button>
+                <div class="tiptap-tools-divider" role="separator"></div>
+                <button type="button" data-tip="table" role="menuitem" title="Insert table">Table</button>
+                <button type="button" data-tip="addRow" role="menuitem" title="Add row">+ Row</button>
+                <button type="button" data-tip="addCol" role="menuitem" title="Add column">+ Col</button>
+                <button type="button" data-tip="image" role="menuitem" title="Insert image">Image</button>
+                <button type="button" data-tip="hr" role="menuitem" title="Divider">— Divider</button>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="panel-collapse-btn"
+              data-panel-toggle="editor"
+              aria-label="Collapse editor panel"
+              title="Collapse editor"
+            >
+              <span aria-hidden="true">‹</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="section-workspace" id="sectionWorkspace">
+            <div class="section-workspace-empty" id="sectionWorkspaceEmpty" hidden></div>
+            <div class="section-workspace-editor" id="sectionWorkspaceEditor" hidden>
+              <input id="sectionEditorImageInput" type="file" accept="image/*" hidden>
+              <div class="section-editor-page tiptap-workspace">
+                <div
+                  id="sectionTitleInput"
+                  class="section-workspace-title"
+                  contenteditable="true"
+                  spellcheck="true"
+                  role="textbox"
+                  aria-label="Section title"
+                  data-placeholder="Section title"
+                ></div>
+                <div
+                  id="sectionEditor"
+                  class="section-editor section-workspace-body tiptap-editor-host"
+                  spellcheck="true"
+                  aria-label="Section content"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="action-toolbar ai-enhancement-panel" id="actionToolbar"></div>
+        </div>
+      </main>
+
+      <aside class="rewrite-panel rewrite-panel-right preview-panel is-pdf" data-panel="preview" id="previewPanel">
+        <div class="preview-panel-header panel-heading-bar">
+          <div class="panel-heading-copy">
+            <h2>Preview</h2>
+          </div>
+          <div class="preview-panel-header-tools">
+            <span class="preview-toolbar-status" id="previewToolbarStatus" hidden aria-live="polite"></span>
+            <button
+              type="button"
+              class="panel-collapse-btn"
+              data-panel-toggle="preview"
+              aria-label="Collapse preview panel"
+              title="Collapse preview"
+            >
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="preview-action-bar" id="previewActionBar">
+            <button class="export" id="generatePreviewBtn" type="button">Generate</button>
+            <div class="download-menu" id="downloadMenu">
+              <button
+                class="ghost download-menu-trigger"
+                id="downloadDocxBtn"
+                type="button"
+                disabled
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="downloadMenuPanel"
+              >
+                Download
+                <span class="download-menu-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="download-menu-panel" id="downloadMenuPanel" role="menu" hidden>
+                <button type="button" role="menuitem" data-download-format="docx" id="downloadFormatDocx">
+                  Download DOCX
+                </button>
+                <button type="button" role="menuitem" data-download-format="pdf" id="downloadFormatPdf">
+                  Download PDF
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="preview-scroll" id="previewScroll">
+            <div class="pdf-preview-shell" id="pdfPreviewShell">
+              <div class="preview-page-band preview-page-band--header pdf-band-overlay" id="pdfHeaderBand" hidden>Header</div>
+              <div class="pdf-preview-loading" id="pdfPreviewLoading" hidden>
+                <div class="viewer-loading-card dark">
+                  <span class="viewer-spinner" aria-hidden="true"></span>
+                  <p>Preparing preview…</p>
+                </div>
+              </div>
+              <div class="pdf-preview-highlight" id="pdfPreviewHighlight" hidden aria-hidden="true"></div>
+              <iframe id="pdfPreviewFrame" class="pdf-preview-frame" title="Document preview"></iframe>
+              <div class="preview-page-band preview-page-band--footer pdf-band-overlay" id="pdfFooterBand" hidden>Footer</div>
+            </div>
+            <div class="preview-paper-shell" id="previewPaperShell">
+              <div class="preview-paper-zoom" id="previewPaperZoom">
+                <div class="preview-paper" id="previewPaper" aria-label="Document preview content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="suggestionDialog">
+    <form method="dialog" class="suggestion-dialog review-dialog">
+      <header class="review-dialog-header">
+        <h3 id="dialogTitle">Review Suggestion</h3>
+        <p class="review-dialog-subtitle" id="dialogAction"></p>
+      </header>
+      <div class="review-dialog-body" id="dialogPreview"></div>
+      <p class="dialog-reason" id="dialogReason" hidden></p>
+      <div class="dialog-actions">
+        <button value="reject" class="ghost" type="submit">Reject</button>
+        <button value="accept" class="export" type="submit">Accept</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="newSectionDialog">
+    <form method="dialog" class="new-section-dialog">
+      <header class="new-section-header">
+        <h3>New Section</h3>
+        <p id="newSectionMode" class="new-section-subtitle"></p>
+      </header>
+      <div class="new-section-body">
+        <label class="new-section-label" for="newSectionTitle">Section Title</label>
+        <input id="newSectionTitle" class="new-section-title-input" type="text" maxlength="240" placeholder="Enter section title">
+        <label class="new-section-label" for="newSectionEditor">Section Content</label>
+        <div class="new-section-toolbar" id="newSectionToolbar">
+          <button type="button" data-cmd="bold"><b>B</b></button>
+          <button type="button" data-cmd="italic"><i>I</i></button>
+          <button type="button" data-cmd="underline"><u>U</u></button>
+          <button type="button" data-cmd="insertUnorderedList">Bullets</button>
+          <button type="button" data-cmd="insertOrderedList">Numbers</button>
+          <button type="button" data-action="insertChecklist">Checklist</button>
+          <button type="button" data-action="insertTable">Table</button>
+          <button type="button" data-action="insertLink">Link</button>
+          <button type="button" data-action="insertEquation">Equation</button>
+          <button type="button" data-action="insertCode">Code</button>
+          <button type="button" data-action="insertImage">Image</button>
+        </div>
+        <div
+          id="newSectionEditor"
+          class="new-section-editor"
+          contenteditable="true"
+          role="textbox"
+          aria-multiline="true"
+          data-placeholder="Type, paste from Word/PDF/browser, drop images, or insert tables."
+        ></div>
+      </div>
+      <div class="new-section-actions">
+        <button type="button" class="ghost" id="newSectionCancelBtn">Cancel</button>
+        <button type="button" class="export" id="newSectionSaveBtn">Save</button>
+      </div>
+      <input id="newSectionImageInput" type="file" accept="image/*" hidden>
+    </form>
+  </dialog>
+
+  <dialog id="switchSectionDialog">
+    <form method="dialog" class="switch-section-dialog">
+      <h3>Unsaved changes</h3>
+      <p>You have unsaved changes.</p>
+      <div class="new-section-actions">
+        <button type="button" class="export" id="switchSaveBtn">Save</button>
+        <button type="button" class="ghost" id="switchDiscardBtn">Discard</button>
+        <button type="button" class="ghost" id="switchCancelBtn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/tiptap_section_editor.mjs?v=gxp-docs-ai-tiptap-7"></script>
+  <script src="js/rewrite_workspace.js?v=gxp-docs-ai-rewrite-141"></script>
+</body>
+</html>

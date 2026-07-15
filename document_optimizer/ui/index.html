@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manuscript to Publication</title>
+  <script>
+    const optimizerParams = new URLSearchParams(window.location.search);
+    document.documentElement.dataset.theme =
+      optimizerParams.get("theme") === "dark" ? "dark" : "light";
+    document.documentElement.dataset.embedded =
+      optimizerParams.get("embedded") === "1" ? "true" : "false";
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=gxp-docs-ai-66">
+</head>
+<body>
+  <div class="shell conversion-shell">
+    <header class="top-row" data-embed-hide>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M7 3h8l4 4v14H7z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M15 3v5h4M10 12h6M10 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>Manuscript to Publication</span>
+      </div>
+    </header>
+
+    <p class="conversion-lead">
+      Upload your manuscript and publication template, then open the interactive conversion workspace.
+    </p>
+
+    <section class="conversion-uploads" id="conversionUploads">
+      <div class="upload-zone conversion-card" id="documentDrop" data-slot="document">
+        <div>
+          <div class="upload-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4m0 0 5 5m-5-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 15v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="upload-eyebrow">Document</div>
+          <div class="upload-title">Upload manuscript</div>
+          <div class="upload-copy" id="documentName">Supports .docx and .pdf — max 100MB</div>
+        </div>
+        <input id="documentInput" class="visually-hidden" type="file" accept=".pdf,.docx">
+        <button id="documentSelectBtn" type="button">Select document</button>
+      </div>
+
+      <div class="upload-zone conversion-card" id="templateDrop" data-slot="template">
+        <div>
+          <div class="upload-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M8 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M9 9h6M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="upload-eyebrow">Template</div>
+          <div class="upload-title">Upload template</div>
+          <div class="upload-copy" id="templateName">Supports .docx and .pdf — max 100MB</div>
+        </div>
+        <input id="templateInput" class="visually-hidden" type="file" accept=".pdf,.docx">
+        <button id="templateSelectBtn" type="button">Select template</button>
+      </div>
+    </section>
+
+    <div class="status-actions conversion-actions">
+      <div class="status" id="status"></div>
+      <div class="status-controls">
+        <button class="complete-pill" id="openWorkspaceBtn" type="button" disabled>
+          Open Interactive Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/convert.js?v=gxp-docs-ai-4"></script>
+</body>
+</html>
